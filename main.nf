@@ -13,7 +13,7 @@
  */
 
 process MAKE_FILE {
-    publishDir params.outdir, mode: 'copy'
+    publishDir params.outdir, mode: 'copy', tags: [purpose: 'published-output']
 
     output:
     path 'multiqc_report.html'
@@ -27,7 +27,7 @@ process MAKE_FILE {
 }
 
 process MAKE_DIR {
-    publishDir params.outdir, mode: 'copy'
+    publishDir params.outdir, mode: 'copy', tags: [purpose: 'published-output']
 
     output:
     path 'fastqc'
