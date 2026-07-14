@@ -52,8 +52,10 @@ workflow {
 output {
     file_report {
         path '.'
+        tags purpose: 'published-output'
     }
     dir_report {
         path '.'
+        tags purpose: 'published-output'
     }
 }
