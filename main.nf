@@ -1,20 +1,20 @@
 #!/usr/bin/env nextflow
 
 /*
- * Minimal reproducible example (classic publishDir).
+ * Minimal reproducible example (second-generation workflow output syntax).
  *
- * Two processes publish outputs that mirror the files a customer reported
- * vanishing on Seqera Compute:
+ * Same two processes as the `main` branch, but published via the workflow
+ * `publish:` section and top-level `output {}` block instead of publishDir:
  *   - MAKE_FILE publishes a single file (multiqc_report.html)
  *   - MAKE_DIR  publishes a directory (fastqc/ with a few files)
  *
- * When run on a Fusion-enabled Seqera Compute CE, inspect the published
- * objects' S3 tags to see whether they are tagged nextflow.io/temporary=true.
+ * The publish location is the outputDir, driven by params.outdir (see
+ * nextflow.config). When run on a Fusion-enabled Seqera Compute CE, inspect
+ * the published objects' S3 tags to see whether they are tagged
+ * nextflow.io/temporary=true.
  */
 
 process MAKE_FILE {
-    publishDir params.outdir, mode: 'copy'
-
     output:
     path 'multiqc_report.html'
 
@@ -27,8 +27,6 @@ process MAKE_FILE {
 }
 
 process MAKE_DIR {
-    publishDir params.outdir, mode: 'copy'
-
     output:
     path 'fastqc'
 
@@ -42,6 +40,20 @@ process MAKE_DIR {
 }
 
 workflow {
+    main:
     MAKE_FILE()
     MAKE_DIR()
+
+    publish:
+    file_report = MAKE_FILE.out
+    dir_report  = MAKE_DIR.out
+}
+
+output {
+    file_report {
+        path '.'
+    }
+    dir_report {
+        path '.'
+    }
 }
